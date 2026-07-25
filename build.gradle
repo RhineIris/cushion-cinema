@@ -1,0 +1,59 @@
+plugins {
+	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+version = project.mod_version
+group = project.maven_group
+
+loom {
+	mods {
+		"caidianqwq" {
+			sourceSet sourceSets.main
+		}
+	}
+
+	runs {
+		client {
+			client()
+			runDir("run-snapshot3")
+		}
+
+		server {
+			runDir("run-snapshot3")
+			if (project.hasProperty("debugServer")) {
+				vmArg "-agentlib:jdwp=transport=dt_socket,server=y,suspend=y,address=*:5005"
+			}
+		}
+
+		clientTest {
+			client()
+			runDir("run-snapshot3")
+			vmArg "-Dcaidianqwq.autoplay=test_pattern.mp4"
+		}
+	}
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+}
+
+processResources {
+	inputs.property "version", project.version
+
+	filesMatching("fabric.mod.json") {
+		expand "version": project.version
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 25
+}
+
+java {
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(25)
+	}
+	withSourcesJar()
+}

@@ -1,0 +1,11 @@
+{
+	"required": true,
+	"package": "caidianqwq.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"mixins": [
+		"CushionMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

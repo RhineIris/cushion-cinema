@@ -1,0 +1,22 @@
+{
+	"schemaVersion": 1,
+	"id": "caidianqwq",
+	"version": "${version}",
+	"name": "CaidianQwq Server Mod",
+	"description": "Experimental server-side Fabric mod.",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"caidianqwq.CaidianQwqMod"
+		]
+	},
+	"mixins": [
+		"caidianqwq.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.19.3",
+		"minecraft": "26.3-alpha.3",
+		"java": ">=25",
+		"fabric-api": ">=0.155.0+26.3"
+	}
+}
